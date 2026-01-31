@@ -15,9 +15,15 @@ def start():
         print()
         print(*action, sep="\n")
         print()
-        answer = int(input("Напишите цифру вашего действия !\n"))
+        
+        answer = 0
+        try:
+            answer = int(input("Напишите цифру вашего действия !\n"))
+        except:
+            print("Неверная операция введите число от 1 до 4")
+        
         if answer == 1:
-            print(add_task())
+            add_task()
         elif answer == 2:
             edit_task()
         elif answer == 3:
@@ -26,7 +32,7 @@ def start():
             print("Пока")
             break
         else:
-            print("Невенрная операция введите число от 1 до 4")
+            print("Неверная операция введите число от 1 до 4")
 
 
 def add_task(ready=False, today=date.today(), option=None):
